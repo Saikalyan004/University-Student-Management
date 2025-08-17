@@ -1,0 +1,52 @@
+// Salesforce Data Model
+
+// Student__c fields
+Student_ID__c (Text, External ID)
+First_Name__c (Text)
+Last_Name__c (Text)
+Email__c (Email)
+Phone__c (Phone)
+Enrollment_Date__c (Date)
+Program__c (Lookup to Program__c)
+Academic_Status__c (Picklist)
+Engagement_Score__c (Number)
+
+// Program__c fields
+Program_Code__c (Text, External ID)
+Program_Name__c (Text)
+Department__c (Text)
+Duration__c (Number)
+Coordinator__c (Lookup to User)
+
+// Course__c fields
+Course_Code__c (Text, External ID)
+Course_Name__c (Text)
+Program__c (Lookup to Program__c)
+Credits__c (Number)
+Semester__c (Picklist)
+Instructor__c (Lookup to User)
+Description__c (Rich Text Area)
+
+// Enrollment__c fields
+Student__c (Master-Detail to Student__c)
+Course__c (Master-Detail to Course__c)
+Enrollment_Date__c (Date)
+Status__c (Picklist)
+Grade__c (Text)
+Attendance_Percentage__c (Number)
+
+// Engagement_Log__c fields
+Student__c (Lookup to Student__c)
+Engagement_Type__c (Picklist)
+Engagement_Date__c (Date/Time)
+Description__c (Text Area)
+Engagement_Score__c (Number)
+Created_By__c (Lookup to User)
+
+// Communication_Log__c fields
+Student__c (Lookup to Student__c)
+Communication_Type__c (Picklist)
+Subject__c (Text)
+Message__c (Text Area)
+Sent_Date__c (Date/Time)
+Status__c (Picklist)

@@ -1,0 +1,15 @@
+trigger StudentTrigger on Student__c (before insert, before update, after insert, after update) {
+    if (Trigger.isBefore) {
+        if (Trigger.isInsert || Trigger.isUpdate) {
+            StudentTriggerHandler.validateStudentData(Trigger.new);
+        }
+    }
+    if (Trigger.isAfter) {
+        if (Trigger.isInsert) {
+            StudentTriggerHandler.createStudentPortalUser(Trigger.new);
+        }
+        if (Trigger.isUpdate) {
+            StudentTriggerHandler.updateEngagementScore(Trigger.new, Trigger.oldMap);
+        }
+    }
+}
